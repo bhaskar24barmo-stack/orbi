@@ -87,6 +87,7 @@ export function LandingFinale({ isFallback = false }: LandingFinaleProps) {
 
           <nav
             aria-label="Primary navigation"
+            className="landing-desktop-nav"
             style={{ display: 'flex', gap: '22px', fontSize: '14px', fontWeight: 600, flexWrap: 'wrap', color: '#C7C2E0' }}
           >
             <a href="#hero">Home</a>
@@ -105,6 +106,15 @@ export function LandingFinale({ isFallback = false }: LandingFinaleProps) {
           </button>
         </div>
       </header>
+
+      {/* Compact mobile navigation strip */}
+      <nav aria-label="Mobile navigation" className="landing-mobile-nav">
+        <a href="#hero" className="glass-pill" style={{ padding: '7px 14px', fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap' }}>Home</a>
+        <a href="#explore" className="glass-pill" style={{ padding: '7px 14px', fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap' }}>Explore</a>
+        <a href="#learn" className="glass-pill" style={{ padding: '7px 14px', fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap' }}>Learn</a>
+        <a href="#create" className="glass-pill" style={{ padding: '7px 14px', fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap' }}>Create</a>
+        <a href="#community" className="glass-pill" style={{ padding: '7px 14px', fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap' }}>About</a>
+      </nav>
 
       <main style={{ width: 'min(1220px, calc(100% - 40px))', margin: 'auto', paddingBottom: '96px' }}>
         {/* HERO */}

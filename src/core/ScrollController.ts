@@ -112,6 +112,7 @@ function syncStoreFromProgress(p: number) {
   if (store.inLandingMode !== shouldLand) {
     store.setInLandingMode(shouldLand);
     if (shouldLand) {
+      sessionStorage.setItem('orbi_landed', '1');
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }
@@ -169,6 +170,7 @@ export function scrollToPlanet(planetIndex: number) {
 }
 
 export function scrollToLanding() {
+  sessionStorage.setItem('orbi_landed', '1');
   useOrbiStore.getState().enterUniverse();
   useOrbiStore.getState().setInLandingMode(true);
   progressProxy.value = 0.985;
@@ -177,6 +179,7 @@ export function scrollToLanding() {
 }
 
 export function replayJourney() {
+  sessionStorage.removeItem('orbi_landed');
   useOrbiStore.getState().setInLandingMode(false);
   useOrbiStore.getState().enterUniverse();
   progressProxy.value = 0.01;

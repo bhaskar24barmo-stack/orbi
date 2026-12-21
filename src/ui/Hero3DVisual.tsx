@@ -39,8 +39,8 @@ export function Hero3DVisual() {
     <div
       style={{
         width: '100%',
-        height: '420px',
-        borderRadius: '28px',
+        height: 'clamp(260px, 42vh, 420px)',
+        borderRadius: '24px',
         background:
           'radial-gradient(circle at 50% 45%, rgba(43, 184, 240, 0.14), rgba(16, 14, 35, 0.72) 70%)',
         border: '1px solid rgba(255, 255, 255, 0.1)',

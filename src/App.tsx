@@ -21,7 +21,7 @@ export function App() {
 
   useEffect(() => {
     const cleanup = initScrollController();
-    if (window.location.hash === '#landing') {
+    if (window.location.hash === '#landing' || sessionStorage.getItem('orbi_landed') === '1') {
       scrollToLanding();
     }
     return cleanup;

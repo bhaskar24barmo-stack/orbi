@@ -61,12 +61,14 @@ export function SceneOverlay() {
 
   return (
     <div
+      className="scene-overlay-box"
       style={{
         position: 'fixed',
-        left: 'clamp(20px, 5vw, 68px)',
-        bottom: '132px',
+        left: 'clamp(46px, 5vw, 68px)',
+        right: '16px',
+        bottom: '92px',
         zIndex: 18,
-        maxWidth: '460px',
+        maxWidth: '440px',
         pointerEvents: 'none',
       }}
     >

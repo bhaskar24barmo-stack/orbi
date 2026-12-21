@@ -190,13 +190,28 @@ body.orbi-custom-cursor button {
   animation: staggerIn 0.6s ease-out both;
 }
 
-.mobile-thumb-bar {
-  display: none !important;
+.landing-mobile-nav {
+  display: none;
 }
 
 @media (max-width: 768px) {
-  .mobile-thumb-bar {
-    display: flex !important;
+  .desktop-only-hud {
+    display: none !important;
+  }
+  .landing-desktop-nav {
+    display: none !important;
+  }
+  .landing-mobile-nav {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 8px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(6, 7, 15, 0.9);
+    scrollbar-width: none;
+  }
+  .landing-mobile-nav::-webkit-scrollbar {
+    display: none;
   }
   .rail-label {
     display: none;
