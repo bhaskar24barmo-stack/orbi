@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Html } from '@react-three/drei';
+import { Html, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { PROJECTS, type ProjectShowcase } from '../data/projects';
 import { useOrbiStore } from '../core/store';
@@ -8,9 +8,11 @@ import { PortalRing } from './shared/PortalRing';
 
 function ProjectMonolith({
   project,
+  texture,
   onSelect,
 }: {
   project: ProjectShowcase;
+  texture: THREE.Texture;
   onSelect: (p: ProjectShowcase) => void;
 }) {
   const groupRef = useRef<THREE.Group>(null);
@@ -62,8 +64,13 @@ function ProjectMonolith({
           roughness={0.14}
           metalness={0.2}
           transparent
-          opacity={0.86}
+          opacity={0.88}
         />
+      </mesh>
+      {/* Real Image Preview Screen on Top Half of Monolith */}
+      <mesh position={[0, 0.68, 0.1]}>
+        <planeGeometry args={[2.1, 1.45]} />
+        <meshBasicMaterial map={texture} transparent />
       </mesh>
       {/* Glowing Frame */}
       <mesh>
@@ -71,13 +78,15 @@ function ProjectMonolith({
         <meshBasicMaterial color={project.color} wireframe transparent opacity={0.45} />
       </mesh>
 
-      <Html position={[0, 0, 0.14]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
+      <Html position={[0, -0.78, 0.14]} center distanceFactor={9} style={{ pointerEvents: 'none' }}>
         <div
           style={{
-            width: '210px',
-            padding: '14px',
+            width: '215px',
+            padding: '12px',
             textAlign: 'left',
             color: '#F8F6FF',
+            background: 'rgba(9, 8, 23, 0.72)',
+            borderRadius: '12px',
           }}
         >
           <div
@@ -94,14 +103,14 @@ function ProjectMonolith({
           <div
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: '17px',
+              fontSize: '16px',
               fontWeight: 700,
-              marginTop: '4px',
+              marginTop: '3px',
             }}
           >
             {project.title}
           </div>
-          <p style={{ fontSize: '12px', color: '#CCC6E8', lineHeight: 1.45, margin: '8px 0 10px' }}>
+          <p style={{ fontSize: '11.5px', color: '#CCC6E8', lineHeight: 1.4, margin: '6px 0 8px' }}>
             {project.description}
           </p>
           <span style={{ fontSize: '11px', fontWeight: 700, color: '#85E6FF' }}>
@@ -115,13 +124,25 @@ function ProjectMonolith({
 
 export function ProjectGalaxy() {
   const openModal = useOrbiStore((s) => s.openModal);
+  const [cutoutTex, ref1Tex, ref2Tex] = useTexture([
+    '/mascot/orbi-cutout.png',
+    '/mascot/orbi-reference-1.png',
+    '/mascot/orbi-reference-2.jpg',
+  ]);
+
+  cutoutTex.colorSpace = THREE.SRGBColorSpace;
+  ref1Tex.colorSpace = THREE.SRGBColorSpace;
+  ref2Tex.colorSpace = THREE.SRGBColorSpace;
+
+  const textures = [cutoutTex, ref1Tex, ref2Tex];
 
   return (
     <group>
-      {PROJECTS.map((project) => (
+      {PROJECTS.map((project, idx) => (
         <ProjectMonolith
           key={project.id}
           project={project}
+          texture={textures[idx % textures.length]}
           onSelect={(p) => openModal({ type: 'project', project: p })}
         />
       ))}

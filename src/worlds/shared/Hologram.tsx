@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Html } from '@react-three/drei';
+import { Html, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import type { CreationStation } from '../../data/creationStations';
 import { useOrbiStore } from '../../core/store';
@@ -13,6 +13,16 @@ interface HologramProps {
 export function Hologram({ station, onSelect }: HologramProps) {
   const holoRef = useRef<THREE.Group>(null);
   const [hovered, setHovered] = useState(false);
+
+  const [ref1Tex, ref2Tex, cutoutTex] = useTexture([
+    '/mascot/orbi-reference-1.png',
+    '/mascot/orbi-reference-2.jpg',
+    '/mascot/orbi-cutout.png',
+  ]);
+
+  ref1Tex.colorSpace = THREE.SRGBColorSpace;
+  ref2Tex.colorSpace = THREE.SRGBColorSpace;
+  cutoutTex.colorSpace = THREE.SRGBColorSpace;
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
@@ -56,28 +66,30 @@ export function Hologram({ station, onSelect }: HologramProps) {
         />
       </mesh>
 
-      {/* Station-specific Animated Demo Hologram */}
+      {/* Station-specific Animated Demo Hologram with Real Image Previews */}
       <group ref={holoRef} position={[0, 1.45, 0]}>
         {station.id === 'app' && (
-          // Phone prototype assembling tiles
           <group>
             <mesh>
-              <boxGeometry args={[0.82, 1.35, 0.08]} />
+              <boxGeometry args={[0.88, 1.42, 0.08]} />
               <meshStandardMaterial
-                color={station.color}
+                color="#141129"
                 emissive={station.color}
-                emissiveIntensity={0.85}
-                transparent
-                opacity={0.7}
+                emissiveIntensity={0.45}
+                roughness={0.2}
               />
             </mesh>
-            {[-0.3, 0.05, 0.38].map((y, idx) => (
-              <mesh key={idx} position={[0, y, 0.08]}>
-                <boxGeometry args={[0.62, 0.22, 0.04]} />
+            <mesh position={[0, 0.26, 0.05]}>
+              <planeGeometry args={[0.66, 0.62]} />
+              <meshBasicMaterial map={cutoutTex} transparent />
+            </mesh>
+            {[-0.22, -0.46].map((y, idx) => (
+              <mesh key={idx} position={[0, y, 0.06]}>
+                <boxGeometry args={[0.64, 0.16, 0.03]} />
                 <meshStandardMaterial
                   color="#85E6FF"
                   emissive="#85E6FF"
-                  emissiveIntensity={1.4}
+                  emissiveIntensity={1.2}
                 />
               </mesh>
             ))}
@@ -85,70 +97,68 @@ export function Hologram({ station, onSelect }: HologramProps) {
         )}
 
         {station.id === 'website' && (
-          // Responsive browser layout assembling itself
           <group>
             <mesh>
-              <boxGeometry args={[1.45, 0.96, 0.06]} />
+              <boxGeometry args={[1.5, 1.0, 0.06]} />
               <meshStandardMaterial
-                color={station.color}
+                color="#0C1B24"
                 emissive={station.color}
-                emissiveIntensity={0.75}
-                transparent
-                opacity={0.68}
+                emissiveIntensity={0.4}
               />
             </mesh>
-            <mesh position={[0, 0.24, 0.06]}>
-              <boxGeometry args={[1.22, 0.28, 0.04]} />
+            <mesh position={[-0.32, 0.08, 0.04]}>
+              <planeGeometry args={[0.66, 0.66]} />
+              <meshBasicMaterial map={ref2Tex} />
+            </mesh>
+            <mesh position={[0.38, 0.22, 0.05]}>
+              <boxGeometry args={[0.52, 0.22, 0.03]} />
               <meshStandardMaterial color="#85E6FF" emissive="#85E6FF" emissiveIntensity={1.2} />
             </mesh>
-            {[-0.4, 0, 0.4].map((x, idx) => (
-              <mesh key={idx} position={[x, -0.18, 0.06]}>
-                <boxGeometry args={[0.32, 0.36, 0.04]} />
-                <meshStandardMaterial color="#E98BC4" emissive="#E98BC4" emissiveIntensity={1.1} />
-              </mesh>
-            ))}
+            <mesh position={[0.38, -0.14, 0.05]}>
+              <boxGeometry args={[0.52, 0.34, 0.03]} />
+              <meshStandardMaterial color="#E98BC4" emissive="#E98BC4" emissiveIntensity={1.0} />
+            </mesh>
           </group>
         )}
 
         {station.id === 'video' && (
-          // Storyboard frames sliding into a timeline
           <group>
-            {[-0.45, 0, 0.45].map((x, idx) => (
-              <mesh key={idx} position={[x, 0.12, idx * 0.04]}>
-                <boxGeometry args={[0.38, 0.5, 0.05]} />
-                <meshStandardMaterial
-                  color={station.color}
-                  emissive={station.color}
-                  emissiveIntensity={1.1}
-                  transparent
-                  opacity={0.8}
-                />
-              </mesh>
+            {[
+              { x: -0.48, tex: ref1Tex },
+              { x: 0, tex: cutoutTex },
+              { x: 0.48, tex: ref2Tex },
+            ].map((frame, idx) => (
+              <group key={idx} position={[frame.x, 0.14, idx * 0.03]}>
+                <mesh>
+                  <boxGeometry args={[0.42, 0.56, 0.04]} />
+                  <meshStandardMaterial color="#1A102E" emissive={station.color} emissiveIntensity={0.5} />
+                </mesh>
+                <mesh position={[0, 0, 0.025]}>
+                  <planeGeometry args={[0.36, 0.48]} />
+                  <meshBasicMaterial map={frame.tex} transparent />
+                </mesh>
+              </group>
             ))}
             <mesh position={[0, -0.35, 0.06]}>
-              <boxGeometry args={[1.35, 0.16, 0.05]} />
+              <boxGeometry args={[1.38, 0.16, 0.05]} />
               <meshStandardMaterial color="#85E6FF" emissive="#85E6FF" emissiveIntensity={1.5} />
             </mesh>
           </group>
         )}
 
         {station.id === 'design' && (
-          // Visual art crystal & frame materialising
           <group>
             <mesh>
-              <octahedronGeometry args={[0.55, 0]} />
-              <meshStandardMaterial
-                color={station.color}
-                emissive={station.color}
-                emissiveIntensity={1.4}
-                wireframe={false}
-                transparent
-                opacity={0.85}
-              />
+              <boxGeometry args={[1.15, 1.35, 0.06]} />
+              <meshStandardMaterial color="#15132B" emissive={station.color} emissiveIntensity={0.45} />
             </mesh>
-            <mesh rotation={[0.4, 0.4, 0]}>
-              <torusGeometry args={[0.8, 0.035, 10, 32]} />
-              <meshStandardMaterial color="#E98BC4" emissive="#E98BC4" emissiveIntensity={1.6} />
+            <mesh position={[0, 0, 0.04]}>
+              <planeGeometry args={[1.02, 1.22]} />
+              <meshBasicMaterial map={ref1Tex} />
+            </mesh>
+            <mesh rotation={[0.35, 0.35, 0]}>
+              <torusGeometry args={[0.88, 0.03, 10, 32]} />
+              <meshStandardMaterial color="#E98BC4" emissive="#E98BC4" emissiveIntensity={1.5} />
             </mesh>
           </group>
         )}
