@@ -1,0 +1,8 @@
+node_modules/
+dist/
+out/
+.env
+.env.*
+*.log
+orbi-universe-kit.zip
+.DS_Store

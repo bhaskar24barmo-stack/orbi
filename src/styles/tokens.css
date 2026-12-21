@@ -1,0 +1,29 @@
+:root {
+  /* Brand Palette (docs/01-brand-and-mascot.md) */
+  --orbi-violet: #6d3fe0;
+  --orbi-violet-deep: #3b1d8f;
+  --orbi-cyan: #2bb8f0;
+  --orbi-cyan-glow: #85e6ff;
+  --orbi-pink: #e98bc4;
+  --orbi-black: #0b0b12;
+  --space: #090817;
+
+  /* Surface & Text Tokens */
+  --surface-1: #100e23;
+  --surface-2: rgba(21, 19, 43, 0.82);
+  --surface-glass: rgba(16, 14, 35, 0.72);
+  --stroke: rgba(255, 255, 255, 0.12);
+  --stroke-cyan: rgba(43, 184, 240, 0.38);
+  --text-primary: #f8f6ff;
+  --text-muted: #aaa5c5;
+
+  /* Typography */
+  --font-display: 'Fredoka', 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Radii & Layout */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+}

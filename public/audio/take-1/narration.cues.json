@@ -1,0 +1,177 @@
+{
+  "audio": "take-1.mp3",
+  "duration": 143.33,
+  "mode": "estimated",
+  "cues": [
+    {
+      "chapter": "portal",
+      "text": "Hey there! I'm Orbi. Ready to see what AI can do?",
+      "start": 0.25,
+      "end": 4.64
+    },
+    {
+      "chapter": "portal",
+      "text": "Step through the portal with me. Your journey starts right here.",
+      "start": 4.64,
+      "end": 10.49
+    },
+    {
+      "chapter": "portal",
+      "text": "No experience needed. Just curiosity. Let's go!",
+      "start": 10.49,
+      "end": 15.08
+    },
+    {
+      "chapter": "learning",
+      "text": "Welcome to the Learning Galaxy! Six planets, six paths. Pick the one that excites you.",
+      "start": 15.08,
+      "end": 22.69
+    },
+    {
+      "chapter": "learning",
+      "text": "AI Fundamentals. Understand how AI works, explained simply.",
+      "start": 22.69,
+      "end": 28.35
+    },
+    {
+      "chapter": "learning",
+      "text": "AI Tools and Productivity. Make studying, writing and planning easier.",
+      "start": 28.35,
+      "end": 34.88
+    },
+    {
+      "chapter": "learning",
+      "text": "Build Apps with AI. Turn your idea into a real prototype.",
+      "start": 34.88,
+      "end": 40.06
+    },
+    {
+      "chapter": "learning",
+      "text": "Build Websites. Make your first responsive site, with AI as your assistant.",
+      "start": 40.06,
+      "end": 46.88
+    },
+    {
+      "chapter": "learning",
+      "text": "AI Video Creation. Scripts, storyboards and stories that move.",
+      "start": 46.88,
+      "end": 52.74
+    },
+    {
+      "chapter": "learning",
+      "text": "AI Images and Design. Create original visuals and learn what makes design good.",
+      "start": 52.74,
+      "end": 59.86
+    },
+    {
+      "chapter": "lab",
+      "text": "This is the Creation Lab. Don't just learn about AI. Make things with it!",
+      "start": 59.86,
+      "end": 66.3
+    },
+    {
+      "chapter": "lab",
+      "text": "Understand an idea, try a tool, follow a guide, and build something you can show.",
+      "start": 66.3,
+      "end": 73.42
+    },
+    {
+      "chapter": "projects",
+      "text": "Here are your first creations. Imagine it, then build it.",
+      "start": 73.42,
+      "end": 78.69
+    },
+    {
+      "chapter": "projects",
+      "text": "Plan a student app and turn it into a clickable prototype.",
+      "start": 78.69,
+      "end": 83.96
+    },
+    {
+      "chapter": "projects",
+      "text": "Write a script, create scenes, and put together a short AI video.",
+      "start": 83.96,
+      "end": 89.81
+    },
+    {
+      "chapter": "projects",
+      "text": "Generate ideas and build a portfolio website to show off your work.",
+      "start": 89.81,
+      "end": 95.86
+    },
+    {
+      "chapter": "tools",
+      "text": "Welcome to the AI Tool Galaxy. Let's get to know your creative toolkit.",
+      "start": 95.86,
+      "end": 102.2
+    },
+    {
+      "chapter": "tools",
+      "text": "Assistants, image generators, video creators, voice and audio, coding helpers, study helpers, productivity tools and design tools.",
+      "start": 102.2,
+      "end": 113.91
+    },
+    {
+      "chapter": "tools",
+      "text": "Tools and pricing change, so always check the official site before you start.",
+      "start": 113.91,
+      "end": 120.84
+    },
+    {
+      "chapter": "future",
+      "text": "Four steps. One big journey.",
+      "start": 120.84,
+      "end": 123.76
+    },
+    {
+      "chapter": "future",
+      "text": "Discover the basics. Explore useful tools. Create a project. Then grow, and keep experimenting.",
+      "start": 123.76,
+      "end": 132.35
+    },
+    {
+      "chapter": "future",
+      "text": "Curiosity is your superpower. We're here to help you use it.",
+      "start": 132.35,
+      "end": 137.81
+    },
+    {
+      "chapter": "future",
+      "text": "Want to say hello? Send us a message. I'll see you inside!",
+      "start": 137.81,
+      "end": 142.98
+    }
+  ],
+  "chapters": [
+    {
+      "id": "portal",
+      "start": 0.25,
+      "end": 15.08
+    },
+    {
+      "id": "learning",
+      "start": 15.08,
+      "end": 59.86
+    },
+    {
+      "id": "lab",
+      "start": 59.86,
+      "end": 73.42
+    },
+    {
+      "id": "projects",
+      "start": 73.42,
+      "end": 95.86
+    },
+    {
+      "id": "tools",
+      "start": 95.86,
+      "end": 120.84
+    },
+    {
+      "id": "future",
+      "start": 120.84,
+      "end": 142.98
+    }
+  ]
+}
