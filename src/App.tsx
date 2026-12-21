@@ -20,12 +20,18 @@ export function App() {
   const inLandingMode = useOrbiStore((s) => s.inLandingMode);
 
   useEffect(() => {
-    const cleanup = initScrollController();
     if (window.location.hash === '#landing' || sessionStorage.getItem('orbi_landed') === '1') {
-      scrollToLanding();
+      if (!inLandingMode) {
+        scrollToLanding();
+        return;
+      }
     }
+    if (inLandingMode || reducedMotion || !webglSupported) {
+      return;
+    }
+    const cleanup = initScrollController();
     return cleanup;
-  }, [inLandingMode]);
+  }, [inLandingMode, reducedMotion, webglSupported]);
 
   const show2DFallback = reducedMotion || !webglSupported;
 

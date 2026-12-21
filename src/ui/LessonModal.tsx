@@ -72,6 +72,7 @@ export function LessonModal() {
             letterSpacing: '0.08em',
             color: path.accent,
             textTransform: 'uppercase',
+            paddingRight: '52px',
           }}
         >
           {selectedLesson

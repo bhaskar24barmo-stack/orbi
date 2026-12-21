@@ -17,6 +17,7 @@ export function Hud() {
     <header
       className="hud-layer"
       style={{
+        bottom: 'auto',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
