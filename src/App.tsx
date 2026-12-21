@@ -4,10 +4,10 @@ import { initScrollController, scrollToLanding } from './core/ScrollController';
 import { InteractionManager } from './core/InteractionManager';
 import { UniverseScene } from './app/UniverseScene';
 import { LoadingExperience } from './ui/LoadingExperience';
+import { SceneOverlay } from './ui/SceneOverlay';
 import { Hud } from './ui/Hud';
 import { ProgressRail } from './ui/ProgressRail';
 import { Subtitles } from './ui/Subtitles';
-import { MobileControls } from './ui/MobileControls';
 import { CustomCursor } from './ui/CustomCursor';
 import { LessonModal } from './ui/LessonModal';
 import { DetailPanel } from './ui/DetailPanel';
@@ -25,7 +25,7 @@ export function App() {
       scrollToLanding();
     }
     return cleanup;
-  }, []);
+  }, [inLandingMode]);
 
   const show2DFallback = reducedMotion || !webglSupported;
 
@@ -37,15 +37,15 @@ export function App() {
         <LandingFinale isFallback />
       ) : (
         <>
-          <UniverseScene />
+          {!inLandingMode && <UniverseScene />}
           <LoadingExperience />
+          <SceneOverlay />
           <Hud />
           <ProgressRail />
           <Subtitles />
-          <MobileControls />
           <CustomCursor />
 
-          {/* Tall scroll container for ONE master GSAP ScrollTrigger */}
+          {/* Tall scroll container for ONE master Lenis + GSAP ScrollTrigger */}
           <div
             id="scroll-space"
             style={{ display: inLandingMode ? 'none' : 'block' }}

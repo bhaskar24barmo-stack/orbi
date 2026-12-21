@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { useOrbiStore } from '../core/store';
 import { voiceController } from '../core/VoiceController';
 import { scrollToLanding } from '../core/ScrollController';
@@ -26,7 +27,7 @@ export function LoadingExperience() {
       if (loaded >= PRELOAD_URLS.length) {
         window.setTimeout(() => {
           if (!cancelled) useOrbiStore.getState().setAssetsLoaded(true);
-        }, 350);
+        }, 300);
       }
     };
 
@@ -58,7 +59,7 @@ export function LoadingExperience() {
     }, 1500);
     window.setTimeout(() => {
       useOrbiStore.getState().setPortalOpening(false);
-    }, 2800);
+    }, 2600);
   };
 
   return (
@@ -70,25 +71,30 @@ export function LoadingExperience() {
         display: 'grid',
         placeItems: 'center',
         background:
-          'radial-gradient(circle at 50% 45%, rgba(43, 184, 240, 0.14), rgba(9, 8, 23, 0.96) 62%)',
+          'radial-gradient(circle at 50% 42%, rgba(43, 184, 240, 0.16), rgba(9, 8, 23, 0.94) 64%)',
         padding: '24px',
       }}
     >
-      <div style={{ textAlign: 'center', maxWidth: '420px' }}>
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: 'easeOut' }}
+        style={{ textAlign: 'center', maxWidth: '620px' }}
+      >
         {/* Metallic-to-cyan O ring + progress ring */}
         <div
           style={{
             position: 'relative',
-            width: '132px',
-            height: '132px',
+            width: '128px',
+            height: '128px',
             margin: '0 auto 24px',
             display: 'grid',
             placeItems: 'center',
           }}
         >
           <svg
-            width="132"
-            height="132"
+            width="128"
+            height="128"
             viewBox="0 0 132 132"
             style={{ position: 'absolute', inset: 0, transform: 'rotate(-90deg)' }}
           >
@@ -116,34 +122,54 @@ export function LoadingExperience() {
 
           <div
             style={{
-              width: '74px',
-              height: '74px',
+              width: '72px',
+              height: '72px',
               borderRadius: '50%',
               border: '10px solid',
               borderColor: assetsLoaded ? '#2BB8F0' : '#94A3B8',
               boxShadow: assetsLoaded
-                ? '0 0 30px rgba(43, 184, 240, 0.65), inset 0 0 16px rgba(43, 184, 240, 0.35)'
+                ? '0 0 34px rgba(43, 184, 240, 0.65), inset 0 0 16px rgba(43, 184, 240, 0.35)'
                 : '0 0 18px rgba(255, 255, 255, 0.25)',
               transition: 'all 0.6s ease',
             }}
           />
         </div>
 
+        <div
+          style={{
+            fontSize: '11px',
+            fontWeight: 700,
+            letterSpacing: '0.2em',
+            color: '#85E6FF',
+            marginBottom: '10px',
+          }}
+        >
+          SCENE 01 · ENTER ORBI
+        </div>
+
         <h1
           style={{
             fontFamily: 'var(--font-display)',
-            fontSize: '40px',
+            fontSize: 'clamp(34px, 5vw, 54px)',
             fontWeight: 700,
-            margin: '0 0 8px',
+            lineHeight: 1.05,
+            margin: '0 0 12px',
             letterSpacing: '-0.02em',
-            color: assetsLoaded ? '#2BB8F0' : '#F8F6FF',
-            transition: 'color 0.5s ease',
+            color: '#F8F6FF',
           }}
         >
-          Orbi
+          THE UNIVERSE OF POSSIBILITIES
         </h1>
-        <p style={{ margin: '0 0 28px', color: 'var(--text-muted)', fontSize: '15px' }}>
-          Learn AI. Build anything.
+
+        <p
+          style={{
+            margin: '0 0 30px',
+            color: '#C7C2E0',
+            fontSize: '18px',
+            fontWeight: 500,
+          }}
+        >
+          Learn AI. Build Anything.
         </p>
 
         {assetsLoaded ? (
@@ -153,12 +179,13 @@ export function LoadingExperience() {
               className="btn-primary"
               onClick={handleEnter}
               style={{
-                padding: '15px 30px',
-                fontSize: '16px',
+                padding: '16px 32px',
+                fontSize: '15px',
+                letterSpacing: '0.06em',
                 animation: 'pulseRing 2.2s infinite',
               }}
             >
-              Enter the universe
+              ENTER THE UNIVERSE
             </button>
             <button
               type="button"
@@ -176,15 +203,15 @@ export function LoadingExperience() {
                 padding: '8px 14px',
               }}
             >
-              Skip to landing page
+              Skip to ORBI platform
             </button>
           </div>
         ) : (
           <div style={{ fontSize: '13px', color: 'var(--orbi-cyan-glow)', fontWeight: 600 }}>
-            Preparing universe… {loadProgress}%
+            Initializing 3D universe… {loadProgress}%
           </div>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 }
