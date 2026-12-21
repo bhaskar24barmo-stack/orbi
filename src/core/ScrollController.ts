@@ -165,7 +165,10 @@ export function scrollToPlanet(planetIndex: number) {
   const end = 0.40;
   const step = (end - start) / 6;
   const target = start + step * (planetIndex + 0.5);
+  sessionStorage.removeItem('orbi_landed');
+  window.scrollTo({ top: 0, behavior: 'auto' });
   useOrbiStore.getState().enterUniverse();
+  useOrbiStore.getState().setInLandingMode(false);
   scrollToProgress(target, 1.6);
 }
 
@@ -180,10 +183,12 @@ export function scrollToLanding() {
 
 export function replayJourney() {
   sessionStorage.removeItem('orbi_landed');
-  useOrbiStore.getState().setInLandingMode(false);
-  useOrbiStore.getState().enterUniverse();
+  window.scrollTo({ top: 0, behavior: 'auto' });
   progressProxy.value = 0.01;
   useOrbiStore.getState().setProgress(0.01);
+  useOrbiStore.getState().setActiveWorld('portal');
+  useOrbiStore.getState().enterUniverse();
+  useOrbiStore.getState().setInLandingMode(false);
   window.requestAnimationFrame(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     ScrollTrigger.refresh();
