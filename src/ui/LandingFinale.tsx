@@ -150,14 +150,23 @@ export function LandingFinale({ isFallback = false }: LandingFinaleProps) {
             <h1
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(42px, 5.5vw, 68px)',
+                fontSize: 'clamp(40px, 5.5vw, 68px)',
                 lineHeight: 1.02,
                 margin: '20px 0 18px',
                 letterSpacing: '-0.03em',
                 color: '#F8F6FF',
               }}
             >
-              YOUR NEXT IDEA STARTS HERE.
+              YOUR NEXT IDEA{' '}
+              <span
+                style={{
+                  background: 'linear-gradient(110deg, #2BB8F0, #85E6FF 48%, #E98BC4)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                }}
+              >
+                STARTS HERE.
+              </span>
             </h1>
             <p
               style={{
@@ -177,6 +186,16 @@ export function LandingFinale({ isFallback = false }: LandingFinaleProps) {
               <a href="#learn" className="btn-ghost">
                 Discover More
               </a>
+              {!isFallback && (
+                <button type="button" className="btn-ghost" onClick={() => replayJourney()}>
+                  Replay 3D
+                </button>
+              )}
+            </div>
+            <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginTop: '22px', fontSize: '12.5px', color: '#D8CAFF' }}>
+              <span>✓ Beginner friendly</span>
+              <span>✓ Learn by creating</span>
+              <span>✓ Made for students</span>
             </div>
           </motion.div>
 
@@ -243,8 +262,14 @@ export function LandingFinale({ isFallback = false }: LandingFinaleProps) {
             {LEARNING_PATHS.map((path, idx) => (
               <article
                 key={path.id}
-                className="glass-card"
-                style={{ padding: '22px', display: 'flex', flexDirection: 'column', gap: '12px' }}
+                className="glass-card card-interactive"
+                style={{
+                  padding: '22px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '12px',
+                  borderTop: `3px solid ${path.color}`,
+                }}
               >
                 <div style={{ fontSize: '11px', fontWeight: 700, color: path.accent, textTransform: 'uppercase' }}>
                   {path.level} · {path.lessonCount} lessons
@@ -307,8 +332,14 @@ export function LandingFinale({ isFallback = false }: LandingFinaleProps) {
             {PROJECTS.map((proj) => (
               <article
                 key={proj.id}
-                className="glass-card"
-                style={{ padding: '22px', display: 'flex', flexDirection: 'column', gap: '12px' }}
+                className="glass-card card-interactive"
+                style={{
+                  padding: '22px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '12px',
+                  borderTop: `3px solid ${proj.color}`,
+                }}
               >
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '21px', margin: 0 }}>{proj.title}</h3>
                 <p style={{ color: 'var(--text-muted)', fontSize: '14px', lineHeight: 1.55, margin: 0, flexGrow: 1 }}>

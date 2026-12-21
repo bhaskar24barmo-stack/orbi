@@ -64,6 +64,23 @@ export function Hero3DVisual() {
           <OrbitingOrbs />
         </Suspense>
       </Canvas>
+      <div
+        className="glass-pill"
+        style={{
+          position: 'absolute',
+          bottom: '12px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          padding: '5px 12px',
+          fontSize: '11px',
+          fontWeight: 600,
+          color: '#85E6FF',
+          pointerEvents: 'none',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        Interactive 3D · Tap Orbi
+      </div>
     </div>
   );
 }

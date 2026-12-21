@@ -14,6 +14,11 @@ export function LessonModal() {
   if (!activeModal || activeModal.type !== 'lesson') return null;
 
   const { path } = activeModal;
+  const selectedIdx = selectedLesson
+    ? path.lessons.findIndex((l) => l.id === selectedLesson.id)
+    : -1;
+  const hasPrev = selectedIdx > 0;
+  const hasNext = selectedIdx >= 0 && selectedIdx < path.lessons.length - 1;
 
   return (
     <div
@@ -76,7 +81,7 @@ export function LessonModal() {
           }}
         >
           {selectedLesson
-            ? `${path.title.toUpperCase()} · LESSON`
+            ? `${path.title.toUpperCase()} · LESSON ${selectedIdx + 1} OF ${path.lessons.length}`
             : `LEARNING PATH · ${path.lessons.length} STARTER LESSONS`}
         </div>
 
@@ -125,17 +130,38 @@ export function LessonModal() {
               <p style={{ margin: '6px 0 0', lineHeight: 1.5 }}>{selectedLesson.takeaway}</p>
             </div>
 
-            <div style={{ display: 'flex', gap: '10px', marginTop: '6px' }}>
+            <div style={{ display: 'flex', gap: '10px', marginTop: '6px', flexWrap: 'wrap', justifyContent: 'space-between' }}>
               <button
                 type="button"
                 className="btn-ghost"
                 onClick={() => setSelectedLesson(null)}
               >
-                ← All lessons in {path.title}
+                ← All lessons
               </button>
-              <button type="button" className="btn-primary" onClick={closeModal}>
-                Back to universe
-              </button>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                {hasPrev && (
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    onClick={() => setSelectedLesson(path.lessons[selectedIdx - 1])}
+                  >
+                    ← Previous
+                  </button>
+                )}
+                {hasNext ? (
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    onClick={() => setSelectedLesson(path.lessons[selectedIdx + 1])}
+                  >
+                    Next lesson →
+                  </button>
+                ) : (
+                  <button type="button" className="btn-primary" onClick={closeModal}>
+                    Finish path ✓
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         ) : (

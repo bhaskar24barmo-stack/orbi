@@ -79,6 +79,14 @@ export function SceneOverlay() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.45, ease: 'easeOut' }}
+          style={{
+            padding: '14px 16px',
+            borderRadius: '18px',
+            background: 'rgba(9, 8, 23, 0.58)',
+            backdropFilter: 'blur(14px)',
+            WebkitBackdropFilter: 'blur(14px)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+          }}
         >
           <div
             style={{
@@ -94,11 +102,10 @@ export function SceneOverlay() {
           <h2
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(22px, 3vw, 32px)',
+              fontSize: 'clamp(20px, 3vw, 30px)',
               lineHeight: 1.12,
               margin: '0 0 8px',
               color: '#F8F6FF',
-              textShadow: '0 4px 24px rgba(9, 8, 23, 0.9)',
             }}
           >
             {scene.title}
@@ -106,14 +113,30 @@ export function SceneOverlay() {
           <p
             style={{
               margin: 0,
-              fontSize: '14px',
+              fontSize: '13.5px',
               lineHeight: 1.5,
               color: '#D5D0EA',
-              textShadow: '0 2px 12px rgba(9, 8, 23, 0.9)',
             }}
           >
             {scene.subtitle}
           </p>
+
+          {scene.id === 'scene-01' && (
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                marginTop: '10px',
+                fontSize: '11px',
+                fontWeight: 700,
+                color: '#85E6FF',
+                animation: 'gentleBounce 1.8s ease-in-out infinite',
+              }}
+            >
+              Scroll down to explore ↓
+            </div>
+          )}
 
           {scene.pillars && (
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '12px' }}>

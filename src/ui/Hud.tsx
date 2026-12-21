@@ -10,11 +10,37 @@ export function Hud() {
   const subtitlesOn = useOrbiStore((s) => s.subtitlesOn);
   const audioTake = useOrbiStore((s) => s.audioTake);
   const subtitleLanguage = useOrbiStore((s) => s.subtitleLanguage);
+  const progress = useOrbiStore((s) => s.progress);
 
   if (!entered || inLandingMode) return null;
 
   return (
-    <header
+    <>
+      {/* Sleek 2px top progress bar across Experience A */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '3px',
+          zIndex: 30,
+          background: 'rgba(255,255,255,0.08)',
+          pointerEvents: 'none',
+        }}
+      >
+        <div
+          style={{
+            height: '100%',
+            width: `${Math.round(progress * 100)}%`,
+            background: 'linear-gradient(90deg, #2BB8F0, #6D3FE0, #E98BC4)',
+            transition: 'width 0.12s linear',
+          }}
+        />
+      </div>
+
+      <header
       className="hud-layer"
       style={{
         bottom: 'auto',
@@ -146,5 +172,6 @@ export function Hud() {
         </button>
       </div>
     </header>
+    </>
   );
 }
